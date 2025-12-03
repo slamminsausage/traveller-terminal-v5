@@ -53,7 +53,7 @@ const getTerminalEffectClasses = (terminalId) => {
     ? terminalId.replace("/logs/", "").replace(".json", "")
     : terminalId;
   
-  const damagedTerminals = ["blacksite-es1", "sayelle-logs", "vennik-personal"];
+  const damagedTerminals = ["es1-gamma", "sayelle-logs", "vennik-personal"];
   const minorGlitchTerminals = ["fuwnet", "vanagandr001", "fuw01", "blacktalon"];
   
   if (damagedTerminals.includes(terminalName)) {
@@ -72,7 +72,7 @@ const shouldCorruptContent = (content, terminalId) => {
     ? terminalId.replace("/logs/", "").replace(".json", "")
     : terminalId;
   
-  const corruptTerminals = ["blacksite-es1", "vennik-personal", "sayelle-logs", "blacktalon"];
+  const corruptTerminals = ["es1-delta", "es1-gamma", "vennik-personal", "sayelle-logs", "blacktalon"];
   
   return corruptTerminals.includes(terminalName) || 
          content.includes("Eclipse Shard") || 
@@ -88,9 +88,9 @@ const getCorruptionParams = (content, terminalId) => {
     ? terminalId.replace("/logs/", "").replace(".json", "")
     : terminalId;
   
-  const isEclipseContent = content.includes("Eclipse Shard") || 
+  const isEclipseContent = content.includes("Eclipse Shard") ||
                          content.includes("ES1") ||
-                         terminalName === "blacksite-es1";
+                         terminalName === "es1-gamma";
                          
   if (isEclipseContent) return { level: 0.03, isEclipseShard: true };
   if (terminalName.includes("blacksite")) return { level: 0.02, isEclipseShard: false };
@@ -111,7 +111,8 @@ const terminals = {
   "azura01": { requiresRoll: 10, logs: "/logs/azura01.json" },
   "vennik01": { requiresRoll: 12, logs: "/logs/vennik01.json", requiresPassword: true, password: "vennik4ever" },
   "caldonis_public": { requiresRoll: false, logs: "/logs/caldonis_public.json" },
-  "blacksite-es1": { requiresRoll: 10, logs: "/logs/blacksite-es1.json" },
+  "es1-delta": { requiresRoll: 10, logs: "/logs/es1-delta.json" },
+  "es1-gamma": { requiresRoll: 10, logs: "/logs/es1-gamma.json" },
   "blacktalon": { requiresRoll: 12, logs: "/logs/blacktalon.json" },
   "vennik-personal": { requiresRoll: 10, logs: "/logs/vennik-personal.json" },
   "sayelle-logs": { requiresRoll: 8, logs: "/logs/sayelle-logs.json" },
@@ -194,7 +195,7 @@ export default function TravellerTerminal() {
         AudioManager.playEffect('corruption', 0.2);
         const availableTerminals = Object.keys(terminals);
         const scanResults = availableTerminals.map((t, i) => {
-          const corrupted = ['blacksite-es1', 'sayelle-logs', 'vennik-personal'].includes(t);
+          const corrupted = ['es1-delta', 'es1-gamma', 'sayelle-logs', 'vennik-personal'].includes(t);
           const encrypted = terminals[t].requiresPassword;
           const status = corrupted ? '[CORRUPTED]' : encrypted ? '[ENCRYPTED]' : '[ONLINE]';
           return `${i + 1}. ${t.padEnd(20)} ${status}`;
@@ -375,8 +376,9 @@ Terminal: ${activeTerminal ? activeTerminal.logs.replace('/logs/', '').replace('
     
     // Set interference levels based on terminal type
     const interferenceMap = {
-      'blacksite-es1': 0.8,
+      'es1-gamma': 0.8,
       'sayelle-logs': 0.7,
+      'es1-delta': 0.6,
       'vennik-personal': 0.6,
       'blacktalon': 0.5,
       'fuwnet': 0.4,
@@ -568,7 +570,7 @@ Terminal: ${activeTerminal ? activeTerminal.logs.replace('/logs/', '').replace('
     if (!activeTerminal || !selectedLogData) return;
     
     const terminalName = activeTerminal.logs.replace("/logs/", "").replace(".json", "");
-    const glitchEnabledTerminals = ["blacksite-es1", "vennik-personal", "fuwnet", "sayelle-logs", "blacktalon"];
+    const glitchEnabledTerminals = ["es1-delta", "es1-gamma", "vennik-personal", "fuwnet", "sayelle-logs", "blacktalon"];
     
     if (glitchEnabledTerminals.includes(terminalName)) {
       const randomGlitch = () => {
